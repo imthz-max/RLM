@@ -41,7 +41,7 @@ def run_shell(cmd: str, timeout: int = 60) -> str:
     result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=timeout)
     output = f"$ {cmd}\n{result.stdout}{result.stderr}".strip()
     return _truncate(output)
-
+  
 
 DEFAULT_TOOLS = {
     "read_file": read_file,
