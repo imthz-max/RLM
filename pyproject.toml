@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "rlm"
+version = "0.1.0"
+description = "A minimal Recursive Language Model agent"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+    "google-genai>=1.0.0,<2.0.0",
+    "anthropic>=0.40.0,<1.0.0",
+    "openai>=1.40.0,<2.0.0",
+]
+
+[project.scripts]
+rlm = "rlm.cli:main"
+rlm-chat = "rlm.chat:main"
+
+[tool.setuptools.packages.find]
+include = ["rlm*"]
