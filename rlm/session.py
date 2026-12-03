@@ -12,6 +12,8 @@ any single conversation.
 """
 
 import json
+import os
+import tempfile
 import sys
 from pathlib import Path
 from typing import Any, Dict, List
@@ -57,4 +59,15 @@ class Session:
                 f"variable(s): {', '.join(dropped)}",
                 file=sys.stderr,
             )
-        self.path.write_text(json.dumps({"conversation": conversation, "variables": safe_vars}, indent=2))
+        payload = {"conversation": conversation, "variables": safe_vars}
+        temporary_path = None
+        try:
+            with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=self.path.parent, delete=False
+            ) as output:
+                temporary_path = Path(output.name)
+                json.dump(payload, output, indent=2, ensure_ascii=True)
+            os.replace(temporary_path, self.path)
+        finally:
+            if temporary_path is not None:
+                temporary_path.unlink(missing_ok=True)
